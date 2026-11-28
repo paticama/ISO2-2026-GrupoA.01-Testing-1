@@ -14,6 +14,31 @@ The program takes the entry and exit times of a parking ticket and returns the c
   or if the exit time is earlier than the entry time. The check is done in the
   `ParkingStay` constructor.
 
+## Date validation
+
+`DateValidator` checks that the day exists in its month and year ([issue #1](https://github.com/paticama/ISO2-2026-GrupoA.01-Testing-1/issues/1)).
+
+| Month | Days |
+|---|---|
+| January, March, May, July, August, October, December | 31 |
+| April, June, September, November | 30 |
+| February in a leap year | 29 |
+| February in a common year | 28 |
+
+- A year is a leap year if it is divisible by 4 and not by 100, or if it is divisible by 400
+  (2028 and 2000 are leap years; 2026 and 1900 are not).
+- Valid years go from 1 to 9999.
+- `isValidDate(day, month, year)` returns `true` or `false`.
+- `validate(day, month, year)` throws `InvalidDateException` with the reason.
+- The console shows the reason and asks for the date again:
+
+```
+Entry time (dd/MM/yyyy HH:mm): 30/02/2026 09:00
+Error: Invalid date 30/02/2026: the day must be between 1 and 28
+```
+
+If the input is closed before both times are typed, the program shows an error and ends.
+
 ## Design decisions
 
 The statement leaves some points open. We decided:
@@ -52,7 +77,9 @@ src/main/java/iso2/grupoa01/parking/
 ├── domain/
 │   ├── ParkingStay.java          Entry and exit times; validates them in the constructor
 │   ├── ParkingFeeCalculator.java calculateCost(entry, exit): applies the business rules
-│   └── InvalidStayException.java Exception for invalid stays
+│   ├── InvalidStayException.java Exception for invalid stays
+│   ├── DateValidator.java        Checks days per month and leap years
+│   └── InvalidDateException.java Exception for dates that do not exist
 └── ui/
     ├── ConsoleInput.java         Reads dates from the console (Spanish format dd/MM/yyyy HH:mm)
     ├── ConsoleOutput.java        Writes messages, results and errors

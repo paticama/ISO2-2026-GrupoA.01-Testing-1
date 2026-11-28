@@ -1,10 +1,12 @@
 package iso2.grupoa01.parking.ui;
 
+import iso2.grupoa01.parking.domain.InvalidDateException;
 import iso2.grupoa01.parking.domain.InvalidStayException;
 import iso2.grupoa01.parking.domain.ParkingFeeCalculator;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeParseException;
+import java.util.NoSuchElementException;
 
 /**
  * Runs the console program: asks for the ticket times, calculates the cost
@@ -28,12 +30,16 @@ public class ParkingConsole {
     /** Asks for the entry and exit times and shows the cost of the stay. */
     public void run() {
         output.showMessage("=== Parking cost calculator ===");
-        LocalDateTime entry = askDateTime("Entry time");
-        LocalDateTime exit = askDateTime("Exit time");
         try {
+            LocalDateTime entry = askDateTime("Entry time");
+            LocalDateTime exit = askDateTime("Exit time");
             output.showCost(calculator.calculateCost(entry, exit));
         } catch (InvalidStayException e) {
             output.showError(e.getMessage());
+        } catch (NoSuchElementException e) {
+            // The input was closed (e.g. Ctrl+Z / Ctrl+D), so there is nothing left to ask.
+            output.showMessage("");
+            output.showError("no more input, the program ends");
         }
     }
 
@@ -43,6 +49,8 @@ public class ParkingConsole {
             output.showPrompt(label + " (" + ConsoleInput.DATE_TIME_PATTERN + "): ");
             try {
                 return input.readDateTime();
+            } catch (InvalidDateException e) {
+                output.showError(e.getMessage());
             } catch (DateTimeParseException e) {
                 output.showError("invalid date/time, use the format " + ConsoleInput.DATE_TIME_PATTERN);
             }
