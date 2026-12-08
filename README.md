@@ -94,6 +94,28 @@ Notes for testing:
 - `ConsoleInput` and `ConsoleOutput` receive the input/output streams in their
   constructors, so tests can use text instead of the keyboard and capture what is printed.
 
+## Step 3 - JUnit tests (Pair 3)
+
+Step 3 (JUnit implementation) was done by Pair 3: Rafael Camilo Rubio Quintero & Alba de la Mata Domínguez.
+The tests implement the test case design of Pair 2 (document `ISO2-2026-GrupoA01-Testing-P1`).
+Each test class sits in the same package as the class it tests, so it can call the
+package-private helpers. Inside each class, `@Nested` groups follow the sections of the
+design document, and every test shows its ID (`TC-…`, `DC-…`, `MC-…`) in its display name.
+
+| Test class | Units | Design sections covered |
+|---|---|---|
+| `domain/ParkingStayTest` | U1, U2 | 4, 6 (TC-U1-01..06), 7 (12 pairs), 8 (DC-01..03), 9 (MC-01..03) |
+| `domain/ParkingFeeCalculatorTest` | U3, U4 | 6 (TC-U3-01..13), 7 (44 + 2 tests), U4 helpers (29), 8 (DC-04..08) |
+| `domain/DateValidatorTest` | U9, U10, U11 | 6 (TC-U9, TC-U10, TC-U11), 7 (42 + 30 + 36), 8 (DC-16..36), 9 (MC-04..25) |
+| `domain/InvalidStayExceptionTest` | U8 | 2 messages |
+| `domain/InvalidDateExceptionTest` | U12 | 2 messages |
+| `ui/ConsoleInputTest` | U5 | 22 input lines, 8 (DC-09..10) |
+| `ui/ConsoleOutputTest` | U7 | 13 values |
+| `ui/ParkingConsoleTest` | U6 | 6 (TC-U6-01..05), 7 (9 Latin-square + 2 EOF), 8 (DC-11..15) |
+
+Result: 402 tests, 0 failures. JaCoCo: 100% of lines and branches in every class
+except `App` (wiring only, excluded from the test design).
+
 ## Build and run
 
 No Maven installation is needed; the Maven Wrapper (`mvnw`) downloads it the first time.
